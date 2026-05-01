@@ -1,0 +1,356 @@
+@extends('admin.layout.app')
+
+@section('content')
+
+<style>
+    /* ============================================================
+       CREATE HOUSE TYPE - TemuHunian Admin
+    ============================================================ */
+    .cr-wrapper {
+        padding: 32px 36px;
+        background-color: #f4f7f4;
+        min-height: 100vh;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .admin-main-content { margin-left: 260px; transition: margin-left 0.38s cubic-bezier(0.77, 0, 0.18, 1); min-height: 100vh; }
+    html.sb-collapsed .admin-main-content, .admin-main-content.sidebar-collapsed { margin-left: 72px; }
+    @media (max-width: 768px) { .admin-main-content, html.sb-collapsed .admin-main-content, .admin-main-content.sidebar-collapsed { margin-left: 0 !important; } .cr-wrapper { padding: 20px 16px; } .cr-layout { grid-template-columns: 1fr !important; } }
+
+    .cr-header { display:flex; align-items:center; gap:16px; margin-bottom:32px; }
+    .cr-back-btn { width:40px; height:40px; border-radius:11px; background:#fff; border:1.5px solid #e2e8f0; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:all 0.2s ease; flex-shrink:0; }
+    .cr-back-btn:hover { background:#1a3a7a; border-color:#1a3a7a; transform:translateX(-2px); }
+    .cr-back-btn svg { width:18px; height:18px; color:#1a2b4a; transition:color 0.2s ease; }
+    .cr-back-btn:hover svg { color:#fff; }
+    .cr-breadcrumb { font-size:12px; font-weight:600; color:#8a95a8; letter-spacing:0.4px; text-transform:uppercase; margin-bottom:3px; }
+    .cr-breadcrumb span { color:#1a3a7a; }
+    .cr-title { font-size:24px; font-weight:800; color:#1a2b4a; letter-spacing:-0.5px; margin:0; }
+
+    .cr-layout { display:grid; grid-template-columns:1fr 340px; gap:24px; align-items:start; }
+
+    .cr-card { background:#fff; border-radius:18px; border:1.5px solid #eaeff4; padding:28px 32px; box-shadow:0 4px 20px rgba(10,18,45,.05); }
+    .cr-card + .cr-card { margin-top:20px; }
+
+    .cr-card-title { font-size:14px; font-weight:700; color:#1a2b4a; margin-bottom:22px; padding-bottom:14px; border-bottom:1.5px solid #f1f5f9; display:flex; align-items:center; gap:8px; }
+    .cr-card-title-dot { width:7px; height:7px; border-radius:50%; background:#1a3a7a; flex-shrink:0; }
+
+    .cr-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+    .cr-field-group { margin-bottom:18px; }
+    .cr-field-group:last-of-type { margin-bottom:0; }
+    .cr-label { display:block; font-size:13px; font-weight:700; color:#1a2b4a; margin-bottom:8px; }
+    .cr-label-required::after { content:' *'; color:#dc2626; font-weight:700; }
+
+    .cr-input, .cr-select, .cr-textarea {
+        width:100%; border:1.5px solid #e2e8f0; border-radius:11px;
+        font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:500; color:#1a2b4a;
+        background:#f8fafc; outline:none;
+        transition:border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .cr-input, .cr-select { height:46px; padding:0 14px; appearance:none; }
+    .cr-textarea { padding:12px 14px; resize:vertical; height:130px; }
+    .cr-input::placeholder, .cr-textarea::placeholder { color:#b0b8c8; }
+    .cr-input:focus, .cr-select:focus, .cr-textarea:focus { border-color:#1a3a7a; background:#fff; box-shadow:0 0 0 3px rgba(26,58,122,.09); }
+    .cr-input.is-error, .cr-select.is-error, .cr-textarea.is-error { border-color:#dc2626; }
+
+    .cr-input-wrap { position:relative; }
+    .cr-input-icon { position:absolute; left:13px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:#8a95a8; pointer-events:none; transition:color 0.2s ease; }
+    .cr-input-wrap:focus-within .cr-input-icon { color:#1a3a7a; }
+    .cr-input-wrap .cr-input { padding-left:38px; }
+
+    .cr-select-wrap { position:relative; }
+    .cr-select-wrap .cr-select { padding-right:36px; }
+    .cr-select-arrow { position:absolute; right:13px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:#8a95a8; pointer-events:none; }
+
+    .cr-suffix-wrap { position:relative; }
+    .cr-suffix { position:absolute; right:14px; top:50%; transform:translateY(-50%); font-size:12px; font-weight:700; color:#8a95a8; pointer-events:none; }
+    .cr-suffix-wrap .cr-input { padding-right:40px; }
+
+    .cr-upload-area { border:2px dashed #d0daf0; border-radius:14px; padding:32px 20px; text-align:center; cursor:pointer; background:#f8faff; transition:border-color .25s ease, background .25s ease; position:relative; }
+    .cr-upload-area:hover, .cr-upload-area.drag-over { border-color:#1a3a7a; background:#eef2ff; }
+    .cr-upload-area input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+    .cr-upload-icon-wrap { width:52px; height:52px; border-radius:14px; background:#eef2ff; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; transition:background .25s ease; }
+    .cr-upload-area:hover .cr-upload-icon-wrap { background:#1a3a7a; }
+    .cr-upload-icon-wrap svg { width:24px; height:24px; color:#1a3a7a; transition:color .25s ease; }
+    .cr-upload-area:hover .cr-upload-icon-wrap svg { color:#fff; }
+    .cr-upload-title { font-size:14px; font-weight:700; color:#1a2b4a; margin-bottom:4px; }
+    .cr-upload-sub { font-size:12px; color:#8a95a8; font-weight:500; }
+
+    .cr-preview-wrap { display:none; margin-top:14px; position:relative; }
+    .cr-preview-wrap.show { display:block; }
+    .cr-preview-img { width:100%; height:180px; object-fit:cover; border-radius:12px; display:block; }
+    .cr-preview-remove { position:absolute; top:8px; right:8px; width:28px; height:28px; border-radius:50%; background:rgba(220,38,38,.9); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+    .cr-preview-remove:hover { background:#b91c1c; }
+    .cr-preview-remove svg { width:14px; height:14px; color:#fff; }
+
+    .cr-actions { display:flex; gap:10px; margin-top:24px; }
+    .btn-cr-submit { flex:1; height:48px; background:#1a3a7a; color:#fff; border:none; border-radius:12px; font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:background .2s, transform .15s, box-shadow .2s; }
+    .btn-cr-submit:hover { background:#142d61; transform:translateY(-2px); box-shadow:0 8px 24px rgba(26,58,122,.28); }
+    .btn-cr-submit svg { width:16px; height:16px; }
+    .btn-cr-cancel { height:48px; padding:0 22px; background:transparent; color:#6b7a94; border:1.5px solid #e2e8f0; border-radius:12px; font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; display:flex; align-items:center; transition:all .2s; }
+    .btn-cr-cancel:hover { background:#f1f5f9; border-color:#c8d0dc; color:#1a2b4a; }
+
+    .cr-tips { background:#eef2ff; border:1.5px solid #c7d2fe; border-radius:14px; padding:18px 20px; }
+    .cr-tips-title { font-size:12px; font-weight:700; color:#1a3a7a; letter-spacing:.5px; text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:6px; }
+    .cr-tips-title svg { width:14px; height:14px; }
+    .cr-tips-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+    .cr-tips-list li { font-size:13px; color:#4a5568; font-weight:500; display:flex; align-items:flex-start; gap:8px; line-height:1.5; }
+    .cr-tips-list li::before { content:''; width:5px; height:5px; border-radius:50%; background:#1a3a7a; flex-shrink:0; margin-top:6px; }
+
+    .cr-error-msg { font-size:12px; color:#dc2626; font-weight:500; margin-top:5px; display:flex; align-items:center; gap:4px; }
+    .cr-error-msg svg { flex-shrink:0; }
+
+    .cr-animate { animation:crFadeUp 0.38s ease both; }
+    .cr-animate:nth-child(1) { animation-delay:.04s; }
+    .cr-animate:nth-child(2) { animation-delay:.09s; }
+    .cr-animate:nth-child(3) { animation-delay:.14s; }
+    @keyframes crFadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+</style>
+
+<div class="admin-main-content">
+<div class="cr-wrapper">
+
+    {{-- Header --}}
+    <div class="cr-header cr-animate">
+        <a href="/admin/house-types" class="cr-back-btn" title="Kembali">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </a>
+        <div>
+            <p class="cr-breadcrumb">Admin / House Types / <span>Tambah Baru</span></p>
+            <h1 class="cr-title">Tambah Tipe Rumah</h1>
+        </div>
+    </div>
+
+    <form action="/admin/house-types/store" method="POST" enctype="multipart/form-data">
+        @csrf
+
+        <div class="cr-layout">
+
+            {{-- ── Kolom Kiri ── --}}
+            <div class="cr-animate">
+
+                {{-- Card: Relasi & Identitas --}}
+                <div class="cr-card">
+                    <div class="cr-card-title">
+                        <span class="cr-card-title-dot"></span>
+                        Informasi Dasar
+                    </div>
+
+                    {{-- Pilih Perumahan --}}
+                    <div class="cr-field-group">
+                        <label class="cr-label cr-label-required" for="housing_project_id">Perumahan</label>
+                        <div class="cr-select-wrap">
+                            <select id="housing_project_id" name="housing_project_id"
+                                    class="cr-select @error('housing_project_id') is-error @enderror" required>
+                                <option value="">-- Pilih Perumahan --</option>
+                                @foreach($housings as $housing)
+                                    <option value="{{ $housing->id }}" {{ old('housing_project_id') == $housing->id ? 'selected' : '' }}>
+                                        {{ $housing->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <svg class="cr-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                        @error('housing_project_id')
+                            <p class="cr-error-msg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Nama Tipe --}}
+                    <div class="cr-field-group">
+                        <label class="cr-label cr-label-required" for="name">Nama Tipe</label>
+                        <div class="cr-input-wrap">
+                            <svg class="cr-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+                            <input type="text" id="name" name="name"
+                                   class="cr-input @error('name') is-error @enderror"
+                                   placeholder="Contoh: Tipe 36, Tipe 45, Tipe 60"
+                                   value="{{ old('name') }}" required>
+                        </div>
+                        @error('name')
+                            <p class="cr-error-msg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    {{-- Harga --}}
+                    <div class="cr-field-group">
+                        <label class="cr-label cr-label-required" for="price">Harga</label>
+                        <div class="cr-input-wrap cr-suffix-wrap">
+                            <svg class="cr-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                            <input type="number" id="price" name="price"
+                                   class="cr-input @error('price') is-error @enderror"
+                                   placeholder="350000000"
+                                   value="{{ old('price') }}" required>
+                            <span class="cr-suffix">IDR</span>
+                        </div>
+                        @error('price')
+                            <p class="cr-error-msg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                {{-- Card: Spesifikasi --}}
+                <div class="cr-card">
+                    <div class="cr-card-title">
+                        <span class="cr-card-title-dot" style="background:#22c55e;"></span>
+                        Spesifikasi Unit
+                    </div>
+
+                    <div class="cr-grid-2">
+                        {{-- Kamar Tidur --}}
+                        <div class="cr-field-group">
+                            <label class="cr-label cr-label-required" for="bedroom">Kamar Tidur</label>
+                            <div class="cr-input-wrap">
+                                <svg class="cr-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V19H22V9"/><path d="M2 13H22"/><path d="M2 9C2 9 4 5 12 5C20 5 22 9 22 9"/><path d="M7 13V9M17 13V9"/></svg>
+                                <input type="number" id="bedroom" name="bedroom" min="0"
+                                       class="cr-input @error('bedroom') is-error @enderror"
+                                       placeholder="3" value="{{ old('bedroom') }}" required>
+                            </div>
+                            @error('bedroom')<p class="cr-error-msg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{{ $message }}</p>@enderror
+                        </div>
+
+                        {{-- Kamar Mandi --}}
+                        <div class="cr-field-group">
+                            <label class="cr-label cr-label-required" for="bathroom">Kamar Mandi</label>
+                            <div class="cr-input-wrap">
+                                <svg class="cr-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20V17C20 18.1 19.1 19 18 19H6C4.9 19 4 18.1 4 17V12Z"/><path d="M4 12V7C4 5.9 4.9 5 6 5H8V7"/><path d="M8 7C8 5.9 8.9 5 10 5"/></svg>
+                                <input type="number" id="bathroom" name="bathroom" min="0"
+                                       class="cr-input @error('bathroom') is-error @enderror"
+                                       placeholder="2" value="{{ old('bathroom') }}" required>
+                            </div>
+                            @error('bathroom')<p class="cr-error-msg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{{ $message }}</p>@enderror
+                        </div>
+
+                        {{-- Luas Bangunan --}}
+                        <div class="cr-field-group">
+                            <label class="cr-label cr-label-required" for="building_area">Luas Bangunan</label>
+                            <div class="cr-suffix-wrap">
+                                <input type="number" id="building_area" name="building_area" min="0"
+                                       class="cr-input @error('building_area') is-error @enderror"
+                                       placeholder="36" value="{{ old('building_area') }}" required>
+                                <span class="cr-suffix">m²</span>
+                            </div>
+                            @error('building_area')<p class="cr-error-msg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{{ $message }}</p>@enderror
+                        </div>
+
+                        {{-- Luas Tanah --}}
+                        <div class="cr-field-group">
+                            <label class="cr-label cr-label-required" for="land_area">Luas Tanah</label>
+                            <div class="cr-suffix-wrap">
+                                <input type="number" id="land_area" name="land_area" min="0"
+                                       class="cr-input @error('land_area') is-error @enderror"
+                                       placeholder="72" value="{{ old('land_area') }}" required>
+                                <span class="cr-suffix">m²</span>
+                            </div>
+                            @error('land_area')<p class="cr-error-msg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{{ $message }}</p>@enderror
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Card: Deskripsi + Aksi --}}
+                <div class="cr-card">
+                    <div class="cr-card-title">
+                        <span class="cr-card-title-dot" style="background:#f97316;"></span>
+                        Deskripsi
+                    </div>
+
+                    <div class="cr-field-group">
+                        <label class="cr-label" for="description">Deskripsi Tipe Rumah</label>
+                        <textarea id="description" name="description"
+                                  class="cr-textarea @error('description') is-error @enderror"
+                                  placeholder="Tuliskan keunggulan, fasilitas, dan detail tipe unit ini...">{{ old('description') }}</textarea>
+                        @error('description')<p class="cr-error-msg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{{ $message }}</p>@enderror
+                    </div>
+
+                    <div class="cr-actions">
+                        <button type="submit" class="btn-cr-submit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Simpan Tipe Rumah
+                        </button>
+                        <a href="/admin/house-types" class="btn-cr-cancel">Batal</a>
+                    </div>
+                </div>
+
+            </div>
+
+            {{-- ── Kolom Kanan ── --}}
+            <div class="cr-animate">
+
+                {{-- Upload Gambar --}}
+                <div class="cr-card">
+                    <div class="cr-card-title">
+                        <span class="cr-card-title-dot" style="background:#a855f7;"></span>
+                        Gambar Tipe
+                    </div>
+
+                    <div class="cr-upload-area" id="uploadArea">
+                        <input type="file" name="image" id="imageInput" accept="image/*">
+                        <div class="cr-upload-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </div>
+                        <p class="cr-upload-title">Klik atau seret gambar</p>
+                        <p class="cr-upload-sub">PNG, JPG, JPEG · Maks. 2MB</p>
+                    </div>
+
+                    <div class="cr-preview-wrap" id="previewWrap">
+                        <img src="" alt="Preview" class="cr-preview-img" id="previewImg">
+                        <button type="button" class="cr-preview-remove" id="removeImg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    @error('image')<p class="cr-error-msg mt-2"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{{ $message }}</p>@enderror
+                </div>
+
+                {{-- Tips --}}
+                <div class="cr-tips mt-4">
+                    <p class="cr-tips-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        Tips Pengisian
+                    </p>
+                    <ul class="cr-tips-list">
+                        <li>Pilih perumahan yang tepat sebelum menentukan tipe.</li>
+                        <li>Nama tipe umumnya berdasarkan luas bangunan, contoh: Tipe 36.</li>
+                        <li>Isi harga dalam satuan Rupiah tanpa titik atau koma.</li>
+                        <li>Luas bangunan & tanah wajib diisi dalam satuan m².</li>
+                        <li>Gambar berkualitas tinggi meningkatkan daya tarik pembeli.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </form>
+
+</div>
+</div>
+
+<script>
+(function(){
+    const input = document.getElementById('imageInput');
+    const wrap  = document.getElementById('previewWrap');
+    const img   = document.getElementById('previewImg');
+    const del   = document.getElementById('removeImg');
+    const area  = document.getElementById('uploadArea');
+
+    function showPreview(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const r = new FileReader();
+        r.onload = e => { img.src = e.target.result; wrap.classList.add('show'); };
+        r.readAsDataURL(file);
+    }
+
+    if (input) input.addEventListener('change', () => showPreview(input.files[0]));
+    if (del) del.addEventListener('click', () => { input.value=''; img.src=''; wrap.classList.remove('show'); });
+
+    if (area) {
+        area.addEventListener('dragover',  e => { e.preventDefault(); area.classList.add('drag-over'); });
+        area.addEventListener('dragleave', () => area.classList.remove('drag-over'));
+        area.addEventListener('drop', e => {
+            e.preventDefault(); area.classList.remove('drag-over');
+            const f = e.dataTransfer.files[0];
+            if (f) { const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files; showPreview(f); }
+        });
+    }
+})();
+</script>
+
+@endsection
