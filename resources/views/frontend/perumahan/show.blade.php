@@ -79,7 +79,7 @@
     .type-spec-value { display:flex; align-items:center; justify-content:center; gap:4px; font-size:13px; font-weight:800; color:#1a2b4a; }
     .type-spec-value svg { width:16px; height:16px; color:#1a3a7a; }
 
-    .btn-pilih-tipe { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:44px; background:transparent; color:#1a3a7a; border:1.5px solid #c7d2fe; border-radius:11px; font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:700; text-decoration:none; margin-top:auto; transition:background .2s, color .2s, border-color .2s, transform .15s; }
+    .btn-pilih-tipe { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:44px; background:transparent; color:#1a3a7a; border:1.5px solid #c7d2fe; border-radius:11px; font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:700; text-decoration:none; margin-top:10px; transition:background .2s, color .2s, border-color .2s, transform .15s; }
     .btn-pilih-tipe:hover { background:#1a3a7a; color:#fff; border-color:#1a3a7a; transform:translateY(-1px); }
     .btn-pilih-tipe svg { width:15px; height:15px; }
 
@@ -228,11 +228,105 @@
             height: 12px;
         }
 
+        /* Tombol lihat deskripsi mobile */
+        .btn-lihat-desc {
+            height: 38px;
+            font-size: 12px;
+            border-radius: 9px;
+            margin-top: 8px;
+        }
+
+        .btn-lihat-desc svg {
+            width: 13px;
+            height: 13px;
+        }
+
         /* Judul section tipe */
         .show-types-title {
             font-size: 17px;
             margin-bottom: 16px;
         }
+    }
+
+    /* ── Modal responsive: layar kecil (bottom sheet) ── */
+    @media (max-width: 575px) {
+        /* Overlay rata bawah */
+        .type-modal {
+            padding: 0;
+            align-items: flex-end;
+        }
+
+        /* Bottom sheet shape */
+        .type-modal-content {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            border-top-left-radius: 22px;
+            border-top-right-radius: 22px;
+            max-height: 90vh;
+            width: 100%;
+        }
+
+        /* Slide-up animation khusus mobile */
+        .type-modal-content.is-animating {
+            animation: modalSlideUp .36s cubic-bezier(.22,1.3,.36,1) both;
+        }
+        @keyframes modalSlideUp {
+            from { opacity: 0; transform: translateY(100%); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Drag pill indicator di atas */
+        .type-modal-content::before {
+            content: '';
+            display: block;
+            width: 36px;
+            height: 4px;
+            border-radius: 2px;
+            background: #dde4f0;
+            margin: 10px auto 0;
+            flex-shrink: 0;
+        }
+
+        /* Gambar hero lebih pendek */
+        .type-modal-img-wrap { height: 190px; }
+
+        .type-modal-img-title h3 { font-size: 18px; }
+        .type-modal-img-price { font-size: 13px; padding: 3px 10px; }
+
+        /* Badge kecil */
+        .type-modal-badge { font-size: 10px; padding: 4px 10px; top: 12px; left: 12px; }
+
+        /* Specs strip 4 kolom tetap tapi lebih compact */
+        .type-modal-specs { flex-wrap: nowrap; }
+        .type-modal-spec { padding: 10px 4px 10px; }
+        .type-modal-spec-icon { width: 26px; height: 26px; border-radius: 7px; }
+        .type-modal-spec-icon svg { width: 12px; height: 12px; }
+        .type-modal-spec-val { font-size: 13px; }
+        .type-modal-spec-lbl { font-size: 9px; }
+
+        /* Body */
+        .type-modal-body { padding: 14px 16px 16px; }
+        .type-modal-section-label { font-size: 10px; }
+        .type-modal-desc-text { font-size: 13.5px; line-height: 1.75; }
+
+        /* Footer tombol lebih tinggi agar mudah di-tap */
+        .type-modal-footer { padding: 10px 14px 22px; gap: 8px; }
+        .type-modal-btn-close-text { height: 48px; font-size: 13px; flex: 1; }
+        .type-modal-btn-booking { height: 48px; font-size: 13px; flex: 2; }
+
+        /* Tombol close posisi lebih ke dalam */
+        .type-modal-close { top: 16px; right: 16px; width: 32px; height: 32px; }
+    }
+
+    /* ── Layar sangat kecil (< 380px) ── */
+    @media (max-width: 380px) {
+        .type-modal-img-wrap { height: 160px; }
+        .type-modal-spec { padding: 8px 2px 9px; }
+        .type-modal-spec-icon { width: 24px; height: 24px; }
+        .type-modal-spec-val { font-size: 12px; }
+        .type-modal-spec-lbl { font-size: 8.5px; }
+        .type-modal-img-title h3 { font-size: 16px; }
+        .type-modal-footer { padding: 10px 12px 20px; }
     }
 
     .prop-card-img-wrap {
@@ -256,20 +350,365 @@
         transform: scale(1.05);
     }
 
-    @media (max-width: 991px) {
-        .prop-card-img-wrap { height: 180px; }
+    /* ── Button Lihat Deskripsi ── */
+    .btn-lihat-desc {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        width: 100%;
+        height: 44px;
+        background: linear-gradient(135deg, #eef2ff 0%, #e8eeff 100%);
+        color: #1a3a7a;
+        border: 1.5px solid #c7d2fe;
+        border-radius: 11px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 10px;
+        letter-spacing: .1px;
+        transition: all .22s cubic-bezier(.4,0,.2,1);
+        position: relative;
+        overflow: hidden;
+    }
+    .btn-lihat-desc::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #1a3a7a, #2a52a8);
+        opacity: 0;
+        transition: opacity .22s;
+    }
+    .btn-lihat-desc:hover::before { opacity: 1; }
+    .btn-lihat-desc:hover { color: #fff; border-color: #1a3a7a; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,58,122,.22); }
+    .btn-lihat-desc span, .btn-lihat-desc svg { position: relative; z-index: 1; }
+    .btn-lihat-desc svg { width: 15px; height: 15px; flex-shrink: 0; transition: transform .22s; }
+    .btn-lihat-desc:hover svg { transform: rotate(15deg); }
+
+    /* ── Modal Overlay ── */
+    .type-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        backdrop-filter: blur(12px) brightness(.8);
+        -webkit-backdrop-filter: blur(12px) brightness(.8);
+        background: rgba(10, 18, 45, 0.45);
+    }
+    .type-modal.is-open {
+        animation: modalOverlayIn .22s ease both;
+    }
+    @keyframes modalOverlayIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
     }
 
-    @media (max-width: 767px) {
-        .prop-card-img-wrap { height: 140px; }
+    /* ── Modal Box ── */
+    .type-modal-content {
+        background: #fff;
+        max-width: 540px;
+        width: 100%;
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,.6);
+        box-shadow:
+            0 2px 4px rgba(10,18,45,.04),
+            0 8px 24px rgba(10,18,45,.10),
+            0 32px 72px rgba(10,18,45,.22);
+        overflow: hidden;
+        position: relative;
+        max-height: 88vh;
+        display: flex;
+        flex-direction: column;
+    }
+    .type-modal-content.is-animating {
+        animation: modalBoxIn .35s cubic-bezier(.22,1.6,.36,1) both;
+    }
+    @keyframes modalBoxIn {
+        from { opacity: 0; transform: translateY(30px) scale(.94); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* ── Modal Hero Image ── */
+    .type-modal-img-wrap {
+        position: relative;
+        width: 100%;
+        height: 240px;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, #1a2b4a, #1a3a7a);
+        overflow: hidden;
+    }
+    .type-modal-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 6s ease;
+    }
+    .type-modal-content.is-animating .type-modal-image {
+        transform: scale(1.04);
+    }
+    .type-modal-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba(10,18,45,.82) 0%,
+            rgba(10,18,45,.25) 50%,
+            transparent 75%
+        );
+    }
+
+    /* Badge tipe di pojok kiri atas */
+    .type-modal-badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(255,255,255,.15);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,.25);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .3px;
+        padding: 5px 12px;
+        border-radius: 999px;
+    }
+    .type-modal-badge svg { width: 11px; height: 11px; }
+
+    .type-modal-img-title {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 18px 22px 20px;
+        z-index: 2;
+    }
+    .type-modal-img-title h3 {
+        font-size: 22px;
+        font-weight: 800;
+        color: #fff;
+        margin: 0 0 4px;
+        letter-spacing: -.4px;
+        line-height: 1.2;
+    }
+    .type-modal-img-price {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 15px;
+        font-weight: 700;
+        color: rgba(255,255,255,.9);
+        margin: 0;
+        background: rgba(255,255,255,.12);
+        backdrop-filter: blur(6px);
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,.18);
+    }
+    .type-modal-img-price svg { width: 13px; height: 13px; opacity: .8; }
+
+    /* ── Modal Specs Strip ── */
+    .type-modal-specs {
+        display: flex;
+        background: #f8faff;
+        border-bottom: 1px solid #eef2ff;
+        flex-shrink: 0;
+    }
+    .type-modal-spec {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 14px 8px 13px;
+        position: relative;
+        gap: 4px;
+    }
+    .type-modal-spec:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 20%;
+        height: 60%;
+        width: 1px;
+        background: #dde4f0;
+    }
+    .type-modal-spec-icon {
+        width: 30px;
+        height: 30px;
+        background: #eef2ff;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2px;
+    }
+    .type-modal-spec-icon svg { width: 14px; height: 14px; color: #1a3a7a; }
+    .type-modal-spec-val {
+        font-size: 14px;
+        font-weight: 800;
+        color: #1a2b4a;
+        line-height: 1;
+    }
+    .type-modal-spec-lbl {
+        font-size: 10px;
+        font-weight: 600;
+        color: #8a95a8;
+        text-transform: uppercase;
+        letter-spacing: .3px;
+    }
+
+    /* ── Modal Body ── */
+    .type-modal-body {
+        padding: 20px 24px 22px;
+        overflow-y: auto;
+        flex: 1;
+    }
+    .type-modal-body::-webkit-scrollbar { width: 4px; }
+    .type-modal-body::-webkit-scrollbar-track { background: transparent; }
+    .type-modal-body::-webkit-scrollbar-thumb { background: #dde4f0; border-radius: 4px; }
+
+    .type-modal-section-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: .6px;
+        text-transform: uppercase;
+        color: #a0aabb;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .type-modal-section-label::before {
+        content: '';
+        width: 3px;
+        height: 14px;
+        background: linear-gradient(#1a3a7a, #4a70c4);
+        border-radius: 2px;
+        flex-shrink: 0;
+    }
+    .type-modal-desc-text {
+        font-size: 14px;
+        color: #4a5568;
+        line-height: 1.85;
+        margin: 0;
+    }
+    .type-modal-no-desc {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 20px 0 8px;
+        color: #b0b8c8;
+    }
+    .type-modal-no-desc svg { width: 32px; height: 32px; opacity: .35; }
+    .type-modal-no-desc p { font-size: 13px; font-style: italic; margin: 0; }
+
+    /* ── Modal Footer ── */
+    .type-modal-footer {
+        padding: 14px 20px 18px;
+        border-top: 1px solid #f1f5f9;
+        display: flex;
+        gap: 10px;
+        flex-shrink: 0;
+        background: #fafbff;
+    }
+    .type-modal-btn-close-text {
+        flex: 1;
+        height: 46px;
+        background: #f1f5f9;
+        color: #6b7a94;
+        border: none;
+        border-radius: 12px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background .18s, color .18s;
+    }
+    .type-modal-btn-close-text:hover { background: #e2e8f0; color: #1a2b4a; }
+    .type-modal-btn-booking {
+        flex: 2;
+        height: 46px;
+        background: linear-gradient(135deg, #1a3a7a, #2a52a8);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        transition: opacity .18s, transform .18s, box-shadow .18s;
+        box-shadow: 0 4px 16px rgba(26,58,122,.3);
+    }
+    .type-modal-btn-booking:hover {
+        opacity: .9;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 24px rgba(26,58,122,.38);
+        color: #fff;
+    }
+    .type-modal-btn-booking svg { width: 15px; height: 15px; }
+
+    /* ── Modal Close Button ── */
+    .type-modal-close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.18);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        box-shadow: 0 2px 8px rgba(10,18,45,.15);
+        transition: background .15s, transform .15s, box-shadow .15s;
+    }
+    .type-modal-close:hover {
+        background: rgba(255,255,255,.32);
+        transform: scale(1.1) rotate(90deg);
+        box-shadow: 0 4px 14px rgba(10,18,45,.2);
+    }
+    .type-modal-close svg {
+        width: 15px;
+        height: 15px;
+        color: #fff;
+        stroke-width: 2.5;
+    }
+
+    .type-modal-price{
+        font-weight:700;
+        color:#1a3a7a;
+        margin-bottom:15px;
+    }
+
+    @media (max-width: 991px) { .prop-card-img-wrap { height: 180px; } }
+    @media (max-width: 767px) { .prop-card-img-wrap { height: 140px; } }
     @media (max-width: 400px) {
         .prop-card-img-wrap { height: 110px; }
         .type-card-name { font-size: 13px; }
         .type-card-price { font-size: 11px; }
         .type-spec-value { font-size: 10px; }
         .btn-pilih-tipe { height: 34px; font-size: 11px; }
+        .btn-lihat-desc { height: 34px; font-size: 11px; }
     }
 </style>
 @endpush
@@ -390,7 +829,7 @@
                     @if($project->description)
                     <div class="show-card show-animate" style="animation-delay:.12s;">
                         <div class="show-card-title"><span class="show-card-dot" style="background:#22c55e;"></span>Deskripsi</div>
-                        <p class="show-desc">{{ $project->description }}</p>
+                        <div class="show-desc">{!! nl2br(e($project->description)) !!}</div>
                     </div>
                     @endif
 
@@ -475,12 +914,21 @@
                                     </div>
                                 </div>
                             </div>
+                            <button type="button"
+                                    class="btn-lihat-desc"
+                                    onclick="openTypeModal('{{ $type->id }}')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                <span>Lihat Deskripsi</span>
+                            </button>
                             <a href="/booking/{{ $type->id }}" class="btn-pilih-tipe">
                                 Pilih Tipe Ini
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                             </a>
                         </div>
                     </div>
+
+                    {{-- Modal Deskripsi --}}
+                    {{-- (dipindah keluar dari loop agar position:fixed bekerja ke viewport, bukan ke card) --}}
                 </div>
                 @endforeach
             </div>
@@ -494,6 +942,101 @@
 
         </div>
     </div>
+
+    {{-- ============================================================
+         SEMUA MODAL TIPE RUMAH
+         Diletakkan di luar loop & di luar elemen yang punya `transform`/`animation`
+         agar position:fixed bekerja relatif ke viewport (tengah layar)
+    ============================================================ --}}
+    @if($project->houseTypes->count() > 0)
+        @foreach($project->houseTypes as $type)
+        <div id="typeModal{{ $type->id }}" class="type-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle{{ $type->id }}">
+            <div class="type-modal-content" id="typeModalContent{{ $type->id }}">
+
+                {{-- Close button --}}
+                <button class="type-modal-close" onclick="closeTypeModal('{{ $type->id }}')" aria-label="Tutup">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+
+                {{-- Hero Image --}}
+                <div class="type-modal-img-wrap">
+                    @if($type->image)
+                        <img src="{{ asset('storage/' . $type->image) }}" class="type-modal-image" alt="{{ $type->name }}">
+                    @else
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=700&q=80" class="type-modal-image" alt="{{ $type->name }}">
+                    @endif
+                    <div class="type-modal-img-overlay"></div>
+                    <div class="type-modal-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        Tipe Rumah
+                    </div>
+                    <div class="type-modal-img-title">
+                        <h3 id="modalTitle{{ $type->id }}">{{ $type->name }}</h3>
+                        <p class="type-modal-img-price">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            Rp {{ number_format($type->price) }}
+                        </p>
+                    </div>
+                </div>
+
+                {{-- Specs Strip --}}
+                <div class="type-modal-specs">
+                    <div class="type-modal-spec">
+                        <div class="type-modal-spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V19H22V9"/><path d="M2 13H22"/><path d="M2 9C2 9 4 5 12 5C20 5 22 9 22 9"/><path d="M7 13V9M17 13V9"/></svg>
+                        </div>
+                        <div class="type-modal-spec-val">{{ $type->bedrooms ?? $type->bedroom }}</div>
+                        <div class="type-modal-spec-lbl">Bedroom</div>
+                    </div>
+                    <div class="type-modal-spec">
+                        <div class="type-modal-spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20V17C20 18.1 19.1 19 18 19H6C4.9 19 4 18.1 4 17V12Z"/><path d="M4 12V7C4 5.9 4.9 5 6 5H8V7"/></svg>
+                        </div>
+                        <div class="type-modal-spec-val">{{ $type->bathrooms ?? $type->bathroom }}</div>
+                        <div class="type-modal-spec-lbl">Bathroom</div>
+                    </div>
+                    <div class="type-modal-spec">
+                        <div class="type-modal-spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                        </div>
+                        <div class="type-modal-spec-val">{{ $type->building_area }}m²</div>
+                        <div class="type-modal-spec-lbl">Luas Bgn</div>
+                    </div>
+                    <div class="type-modal-spec">
+                        <div class="type-modal-spec-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                        </div>
+                        <div class="type-modal-spec-val">{{ $type->land_area }}m²</div>
+                        <div class="type-modal-spec-lbl">Luas Tanah</div>
+                    </div>
+                </div>
+
+                {{-- Body: Deskripsi --}}
+                <div class="type-modal-body">
+                    <p class="type-modal-section-label">Deskripsi</p>
+                    @if($type->description)
+                        <p class="type-modal-desc-text">{{ $type->description }}</p>
+                    @else
+                        <div class="type-modal-no-desc">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            <p>Belum ada deskripsi untuk tipe ini.</p>
+                        </div>
+                    @endif
+                </div>
+
+                {{-- Footer CTA --}}
+                <div class="type-modal-footer">
+                    <button class="type-modal-btn-close-text" onclick="closeTypeModal('{{ $type->id }}')">Tutup</button>
+                    <a href="/booking/{{ $type->id }}" class="type-modal-btn-booking">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Pilih &amp; Booking
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        @endforeach
+    @endif
 
 </div>
 
@@ -517,5 +1060,50 @@
                 .openPopup();
         });
     </script>
+    <script>
+function openTypeModal(id) {
+    var modal = document.getElementById('typeModal' + id);
+    var content = document.getElementById('typeModalContent' + id);
+    modal.style.display = 'flex';
+    // Trigger reflow then add animation classes
+    requestAnimationFrame(function() {
+        modal.classList.add('is-open');
+        content.classList.add('is-animating');
+    });
+    document.body.style.overflow = 'hidden';
+}
+
+function closeTypeModal(id) {
+    var modal = document.getElementById('typeModal' + id);
+    var content = document.getElementById('typeModalContent' + id);
+    modal.classList.remove('is-open');
+    content.classList.remove('is-animating');
+    // Small delay so the overlay fade-out feels intentional
+    setTimeout(function() {
+        modal.style.display = 'none';
+    }, 180);
+    document.body.style.overflow = '';
+}
+
+window.addEventListener('click', function(event) {
+    document.querySelectorAll('.type-modal').forEach(function(modal) {
+        if (event.target === modal) {
+            var id = modal.id.replace('typeModal', '');
+            closeTypeModal(id);
+        }
+    });
+});
+
+window.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        document.querySelectorAll('.type-modal').forEach(function(modal) {
+            if (modal.style.display === 'flex') {
+                var id = modal.id.replace('typeModal', '');
+                closeTypeModal(id);
+            }
+        });
+    }
+});
+</script>
 @endpush
 @endsection
